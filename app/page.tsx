@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { SiTiktok } from "react-icons/si";
 
 type Language = "pt" | "en";
 type Localized = Record<Language, string>;
@@ -23,8 +24,8 @@ const LINKS = {
   email: "mailto:ardabuggytour@outlook.pt",
   tiktok: "https://www.tiktok.com/@ardabuggytour",
   maps: "https://maps.app.goo.gl/duqg1UMjXRgDfdNu7",
-  tripadvisor:
-    "https://www.tripadvisor.com/Attraction_Review-g1203066-d34414252-Reviews-ArdaBuggyTour-Castelo_de_Paiva_Aveiro_District_Northern_Portugal.html",
+  getYourGuide:
+    "https://www.getyourguide.com/castelo-de-paiva-l191873/castelo-de-paiva-passeio-de-buggy-todo-o-terreno-pelo-rio-arda-t1337695/?utm_medium=sharing&utm_campaign=activity_details_android",
   whatsapp:
     "https://wa.me/351912338985?text=Ol%C3%A1%21%20Gostaria%20de%20reservar%20a%20Aventura%20Completa%20de%202h%20da%20ArdaBuggyTour.",
   riverTour:
@@ -190,7 +191,7 @@ const COPY = {
     france: "Richalet · França",
     germany: "Viajante GetYourGuide · Alemanha",
     verified: "Reserva verificada",
-    seeTripadvisor: "Ver no Tripadvisor",
+    seeGetYourGuide: "Ver no GetYourGuide",
     locationEyebrow: "Ponto de partida",
     locationTitle: "A aventura começa na Raiva.",
     meeting: "Ponto de encontro",
@@ -271,7 +272,7 @@ const COPY = {
     france: "Richalet · France",
     germany: "GetYourGuide traveller · Germany",
     verified: "Verified booking",
-    seeTripadvisor: "View on Tripadvisor",
+    seeGetYourGuide: "View on GetYourGuide",
     locationEyebrow: "Starting point",
     locationTitle: "The adventure starts in Raiva.",
     meeting: "Meeting point",
@@ -292,7 +293,17 @@ const COPY = {
 } as const;
 
 function Arrow() {
-  return <span aria-hidden="true">↗</span>;
+  return <span className="external-arrow" aria-hidden="true" />;
+}
+
+function GetYourGuideIcon() {
+  return (
+    <span
+      className="getyourguide-icon"
+      style={{ backgroundImage: `url("${asset("/images/getyourguide.svg")}")` }}
+      aria-hidden="true"
+    />
+  );
 }
 
 export default function Home() {
@@ -565,11 +576,11 @@ export default function Home() {
             <h2>{copy.reviewsTitle}</h2>
             <a
               className="text-link"
-              href={LINKS.tripadvisor}
+              href={LINKS.getYourGuide}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {copy.seeTripadvisor} <Arrow />
+              {copy.seeGetYourGuide} <Arrow />
             </a>
           </div>
           <div className="review-list">
@@ -654,11 +665,25 @@ export default function Home() {
           </div>
           <div>
             <h3>{copy.follow}</h3>
-            <a href={LINKS.tiktok} target="_blank" rel="noopener noreferrer">
-              TikTok <Arrow />
+            <a
+              className="social-link"
+              href={LINKS.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <SiTiktok className="social-brand-icon" aria-hidden="true" />
+              <span className="social-label">TikTok</span>
+              <Arrow />
             </a>
-            <a href={LINKS.tripadvisor} target="_blank" rel="noopener noreferrer">
-              Tripadvisor <Arrow />
+            <a
+              className="social-link"
+              href={LINKS.getYourGuide}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <GetYourGuideIcon />
+              <span className="social-label">GetYourGuide</span>
+              <Arrow />
             </a>
           </div>
         </div>
