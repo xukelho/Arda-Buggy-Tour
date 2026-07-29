@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { FiArrowUpRight } from "react-icons/fi";
 import { SiTiktok } from "react-icons/si";
 
 type Language = "pt" | "en";
@@ -293,7 +294,7 @@ const COPY = {
 } as const;
 
 function Arrow() {
-  return <span className="external-arrow" aria-hidden="true" />;
+  return <FiArrowUpRight className="external-arrow" aria-hidden="true" />;
 }
 
 function GetYourGuideIcon() {

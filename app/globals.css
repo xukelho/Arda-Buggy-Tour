@@ -165,34 +165,11 @@ img {
 }
 
 .external-arrow {
-  position: relative;
-  width: 13px;
-  height: 13px;
-  display: inline-block;
-  flex: 0 0 13px;
-}
-
-.external-arrow::before {
-  content: "";
-  position: absolute;
-  top: 6px;
-  right: 1px;
-  width: 12px;
-  height: 1.5px;
-  background: currentColor;
-  transform: rotate(-45deg);
-  transform-origin: right center;
-}
-
-.external-arrow::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 6px;
-  height: 6px;
-  border-top: 1.5px solid currentColor;
-  border-right: 1.5px solid currentColor;
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex: 0 0 16px;
+  stroke-width: 2;
 }
 
 .button:hover,
